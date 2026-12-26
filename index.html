@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loose Stitches has moved</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>html{background:#17303c;color:#fff;font:18px/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}a{color:#ffc21a}</style>
+<script>
+// Hands a player's old save (beaten levels and coins) to the game's new address. It only ever sends it to loosestitches.app.
+let old = ''; try { old = localStorage.getItem('loose-stitches') || ''; } catch {}
+const [search, hash] = location.hash.slice(1).split('&').map(decodeURIComponent);
+location.replace('https://loosestitches.app/' + (/^\?/.test(search) ? search : '') + '#saved=' + encodeURIComponent(old) + '&then=' + encodeURIComponent(hash || ''));
+</script>
+</head>
+<body><p>Loose Stitches now lives at <a href="https://loosestitches.app/">loosestitches.app</a></p></body>
+</html>
